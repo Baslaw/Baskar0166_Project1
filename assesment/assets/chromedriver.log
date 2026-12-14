@@ -1,0 +1,27 @@
+[INFO] COMMAND Navigate to google forms
+[INFO] END
+[INFO] RESPONSE Google Form opened
+[INFO] COMMAND TypeElement Crio Learner
+[INFO] END
+[INFO] RESPONSE Name entered
+[INFO] COMMAND TypeElement I want to be the best QA Engineer
+[INFO] END
+[INFO] RESPONSE Motivation entered
+[INFO] COMMAND ClickElement experience option
+[INFO] END
+[INFO] RESPONSE Experience selected
+[INFO] COMMAND ClickElement skills options
+[INFO] END
+[INFO] RESPONSE Skills selected
+[INFO] COMMAND ClickElement address option
+[INFO] END
+[INFO] RESPONSE Address option selected
+[INFO] COMMAND TypeElement 07:30
+[INFO] END
+[INFO] RESPONSE Time entered
+[INFO] COMMAND GetElementText submission confirmation
+[INFO] END
+[INFO] RESPONSE Thanks for your response
+[INFO] COMMAND AssessmentComplete
+[INFO] END
+[INFO] RESPONSE AssessmentComplete

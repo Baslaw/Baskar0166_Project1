@@ -1,79 +1,49 @@
+
 plugins {
     id 'java'
+    id 'application'
+    id 'checkstyle'
 }
 
-
-
-// Apply the java plugin to add support for Java
-apply plugin: 'java'
-apply plugin: 'application'
-apply plugin: 'checkstyle'
-
-
-group 'org.example'
-version '1.0-SNAPSHOT'
+group = 'org.example'
+version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-
-    testImplementation 'org.testng:testng:6.9.10'
-
-    // https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
     implementation 'org.seleniumhq.selenium:selenium-java:4.21.0'
+    implementation 'org.testng:testng:6.9.10'
+}
 
+application {
+    mainClass = 'demo.App'
 }
 
 buildDir = 'build'
 
-test {
-    useTestNG() {
-        useDefaultListeners = true // generates the test report
-        suites "src/test/resources/testng.xml"
+sourceSets {
+    main {
+        java {
+            srcDir 'src/test/java'
+        }
+        resources {
+            srcDir 'src/test/resources'
+        }
     }
-
-    afterSuite { desc, result ->
-            if (!desc.parent) {
-                println "\nTEST RESULT: ${result.resultType}"
-                println "TEST SUMMARY: RAN ${result.testCount} TESTS, " +
-                        "${result.successfulTestCount} SUCCEEDED, " +
-                        "${result.failedTestCount} FAILED, " +
-                        "${result.skippedTestCount} SKIPPED"
-            }
-    }
-
-    testLogging {
-		events "PASSED", "SKIPPED", "FAILED", "STANDARD_OUT", "STANDARD_ERROR"
-        exceptionFormat = 'full'
-
-        // Optionally do:
-        showStackTraces = true
-	}
-
-    testLogging.showStandardStreams = true
-    test.outputs.upToDateWhen {false}
-
 }
 
-mainClassName = 'demo.App'
-
 checkstyle {
-    toolVersion = '8.45' // Check for the latest version compatible with your setup
+    toolVersion = '8.45'
     config = rootProject.resources.text.fromFile('__CRIO__/checkstyle.xml')
-    sourceSets = [sourceSets.test]
+    sourceSets = [sourceSets.main]
     ignoreFailures = true
 }
 
-tasks.withType(Checkstyle) {
+tasks.withType(Checkstyle).configureEach {
     reports {
-            xml.required = true
-            html.required = false
-        }
-}
-
-test {
-    dependsOn assemble
-    mustRunAfter clean
+        xml.required = true
+        html.required = false
+    }
 }

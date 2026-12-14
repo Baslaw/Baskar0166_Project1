@@ -1,0 +1,40 @@
+{
+    "actions": [
+        {
+            "COMMAND": null,
+            "RESPONSE": null
+        },
+        {
+            "COMMAND": "[INFO] COMMAND Navigate to google forms\n",
+            "RESPONSE": "[INFO] RESPONSE Google Form opened\n"
+        },
+        {
+            "COMMAND": "[INFO] COMMAND TypeElement Crio Learner\n",
+            "RESPONSE": "[INFO] RESPONSE Name entered\n"
+        },
+        {
+            "COMMAND": "[INFO] COMMAND TypeElement I want to be the best QA Engineer\n",
+            "RESPONSE": "[INFO] RESPONSE Motivation entered\n"
+        },
+        {
+            "COMMAND": "[INFO] COMMAND ClickElement experience option\n",
+            "RESPONSE": "[INFO] RESPONSE Experience selected\n"
+        },
+        {
+            "COMMAND": "[INFO] COMMAND ClickElement skills options\n",
+            "RESPONSE": "[INFO] RESPONSE Skills selected\n"
+        },
+        {
+            "COMMAND": "[INFO] COMMAND ClickElement address option\n",
+            "RESPONSE": "[INFO] RESPONSE Address option selected\n"
+        },
+        {
+            "COMMAND": "[INFO] COMMAND TypeElement 07:30\n",
+            "RESPONSE": "[INFO] RESPONSE Time entered\n"
+        },
+        {
+            "COMMAND": "[INFO] COMMAND GetElementText submission confirmation\n",
+            "RESPONSE": "[INFO] RESPONSE Thanks for your response\n"
+        }
+    ]
+}
